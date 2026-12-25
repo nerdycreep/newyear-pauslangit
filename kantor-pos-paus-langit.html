@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Sky Whale Post 2027</title>
+<meta name="claude:search" content="A fantasy New Year 2027 greeting page where a flying whale delivers wishes and a letter. Tap glowing jellyfish to read wishes, break a wax seal to open the letter, and watch fireworks in a starry sky.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#080b24;--pearl:#eef0ff;--gold:#f6d58e;--rose:#ff9db4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 22%,#38337a,transparent 45%),radial-gradient(ellipse at 15% 55%,#1d5472aa,transparent 40%),radial-gradient(ellipse at 85% 75%,#7a3a7799,transparent 40%),var(--ink);color:var(--pearl);font:500 21px/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fw{z-index:5}
+section{position:relative;min-height:100vh;padding:72px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;line-height:1.2;background:linear-gradient(#fff6da,#f6d58e 55%,#d99b63);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #f6d58e55)}
+h1{font-size:clamp(2.2rem,9vw,5rem)}h2{font-size:clamp(1.6rem,6vw,2.8rem)}
+p{max-width:30em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+.whale{width:min(640px,100%);animation:swim 7s ease-in-out infinite}.whale svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 20px 40px #6d8cff66)}
+@keyframes swim{50%{transform:translateY(-18px) rotate(-1.5deg)}}
+.hint{font-style:italic;opacity:.75}
+.sea{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 8px;width:min(600px,100%)}
+.jelly{animation:swim 6s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--c));transition:filter .3s}
+.jelly:nth-child(2n){animation-delay:-3s}.jelly:hover,.jelly.on{filter:drop-shadow(0 0 30px var(--c))}
+.jelly svg{width:min(110px,100%);display:block;margin:auto;color:var(--c)}
+.jelly span{font:700 1.15rem "Cormorant Garamond",serif}
+#wish{font-style:italic;font-size:1.6rem;min-height:6.5em;width:min(520px,100%);padding:28px 24px;border-block:1px solid #f6d58e66;display:grid;place-content:center}
+.env{position:relative;width:min(360px,94%);aspect-ratio:3/2;filter:drop-shadow(0 20px 30px #000a)}
+.env svg{width:100%;height:100%;display:block}
+.paper{display:none;text-align:left;color:#3b2a4a;background:linear-gradient(#fffaf0,#f7e9d4);padding:44px 30px;width:min(560px,100%);border-radius:4px;outline:1px solid #c99b5c;outline-offset:-12px;box-shadow:0 30px 80px #000a,0 0 60px #f6d58e44;font:600 1.45rem/1.7 "Dancing Script",cursive}
+.paper p{margin-bottom:16px}.open .paper{display:block;animation:rise 1s ease-out}.open .env,.open .hint{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html,body{height:100%;overflow:hidden}
+section{position:absolute;inset:0;min-height:0;padding:20px;gap:2.2vh;justify-content:safe center;overflow-y:auto;opacity:0;visibility:hidden;transform:scale(1.15);transition:.8s}
+section.show{opacity:1;visibility:visible;transform:none}
+main{position:relative;height:100%}
+h1{font-size:clamp(2rem,min(9vw,8vh),5rem)}h2{font-size:clamp(1.5rem,min(6vw,5vh),2.8rem)}
+.whale{width:min(640px,100%,80vh)}
+.sea{gap:2vh 8px}.jelly svg{width:min(100px,100%,12vh)}
+#wish{min-height:5em;padding:12px 20px;font-size:1.4rem}
+.go{border:1px solid var(--gold);border-radius:40px;padding:8px 30px;color:var(--gold);font-weight:700}
+.go:disabled{opacity:.4;cursor:default}
+.paper{min-height:320px;flex-direction:column;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;text-align:center}
+.open .paper{display:flex}.paper p{margin:auto}
+.paper small{font:italic 500 1rem "Cormorant Garamond",serif}
+#sky{width:min(340px,90%,32vh);overflow:visible}
+#sky polyline{opacity:0;transition:opacity 1.5s}#sky.full polyline{opacity:.8}
+#sky circle{fill:#56598a;transition:.8s}#sky circle.lit{fill:#fff3c4;filter:drop-shadow(0 0 8px #ffd27a)}
+.sea{display:block;position:relative;width:min(560px,100%);height:min(390px,46vh);flex:none}
+.lamp{position:absolute;width:88px;margin-left:-44px;animation:drift 5s ease-in-out infinite;transition:opacity .6s,transform .6s}
+.lamp svg{display:block;width:100%;height:min(104px,15vh);filter:drop-shadow(0 0 18px var(--c))}
+.lamp.done{opacity:0;pointer-events:none;transform:translateY(-120px) scale(.3);animation:none}
+@keyframes drift{50%{translate:8px -14px;rotate:5deg}}
+#next{visibility:hidden}#next.ready{visibility:visible}
+#card{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:#080b24cc;opacity:0;visibility:hidden;transition:.4s}
+#card>div{width:min(420px,100%);padding:36px 26px;border-radius:200px 200px 24px 24px;padding-top:70px;background:linear-gradient(#fff3d6,#ffc978);color:#3b2a4a;box-shadow:0 0 90px var(--c,#ffd27a);transform:scale(.3);transition:.5s cubic-bezier(.2,1.4,.4,1);display:grid;gap:14px;justify-items:center}
+#card.on{opacity:1;visibility:visible}#card.on>div{transform:none}
+#card h2{background:none;color:#7a2f52;filter:none}
+#card #wish{border:0;padding:0;min-height:0;width:auto;font-size:1.6rem}
+#card .go{color:#7a2f52;border-color:#7a2f52}
+.lamp{width:96px;margin-left:-48px}
+.lamp svg{height:min(136px,17vh);overflow:visible;filter:drop-shadow(0 0 12px var(--c))}
+.lamp span{display:block;font:700 1.1rem/1.2 "Cormorant Garamond",serif}
+.lamp:hover svg{filter:drop-shadow(0 0 26px var(--c))}
+.bell{transform-origin:60px 40px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09,.9)}}
+.t{transform-box:fill-box;transform-origin:top;animation:sway 2.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-9deg)}to{transform:skewX(9deg) scaleY(.92)}}
+.env{animation:swim 5s ease-in-out infinite;filter:drop-shadow(0 0 30px #7fdcff88)}
+.paper{position:relative;isolation:isolate;overflow:hidden;font:500 1.15rem/1.8 "Quicksand",sans-serif;color:#0f3d5c;background:radial-gradient(circle at 12% 8%,#fff 0,#fff0 38%),radial-gradient(circle at 90% 25%,#cfd2ff,#cfd2ff00 45%),radial-gradient(circle at 15% 80%,#b5f3ee,#b5f3ee00 45%),#e3f8ff;border-radius:34px 26px 30px 30px;outline:0;min-height:min(440px,62vh);padding:36px 30px 110px;box-shadow:inset 0 0 40px #5ab8e866,0 0 50px #7fdcff66}
+.paper::before,.paper::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:linear-gradient(#8fdcf0,#8d9cf0);clip-path:polygon(0 0,50% 72%,100% 0,100% 100%,0 100%);opacity:.75}
+.paper::before{height:120px;opacity:.3}
+.paper small{position:absolute;bottom:12px;left:0;right:0;font:700 .85rem "Quicksand",sans-serif;color:#092c47}
+#page{animation:ripple .7s ease-out}
+@keyframes ripple{from{opacity:0;filter:blur(6px);transform:translateY(12px)}}
+.paper{display:none;background:none;box-shadow:none;outline:0;border-radius:0;overflow:visible;cursor:auto;width:min(480px,100%);min-height:0;flex:none;padding:6vh 40px 5vh;gap:1.3vh;justify-content:center;font:500 clamp(.82rem,1.9vh,1.05rem)/1.6 "Quicksand",sans-serif;color:#0f3d5c}
+.paper::before,.paper::after{content:none}
+.open .paper{display:flex}.paper p{margin:0}
+.water{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 0 28px #7fdcffaa)}
+.paper .go{color:#0f3d5c;border-color:#0f3d5c}
+.whale{width:min(640px,100%,85vh)}
+.tail{transform-origin:450px 250px;animation:flap 3.5s ease-in-out infinite}
+.fin{transform-origin:235px 275px;animation:flap 3.5s ease-in-out -1.7s infinite}
+@keyframes flap{50%{transform:rotate(8deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.35}}
+.cloud{animation:float 8s ease-in-out infinite}@keyframes float{50%{transform:translateX(16px)}}
+</style></head><body>
+<canvas id="st"></canvas><canvas id="fw"></canvas>
+<main>
+<section class="show" id="home">
+<h1>The Sky Whale<br>Post</h1>
+<p>Once a year, a whale swims across the night, carrying wishes and letters. Tonight, it stops right above you.</p>
+<button class="whale" id="whale" aria-label="Tap the whale for fireworks">
+<svg viewBox="0 0 600 390">
+<defs><linearGradient id="b" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#a8c8ff"/><stop offset=".45" stop-color="#5b6fd6"/><stop offset="1" stop-color="#2b2670"/></linearGradient><linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4fb"/><stop offset="1" stop-color="#b9a8f5"/></linearGradient><radialGradient id="m"><stop offset=".55" stop-color="#fff3cf"/><stop offset=".6" stop-color="#ffe6a6" stop-opacity=".35"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient></defs>
+<circle cx="255" cy="120" r="170" fill="url(#m)" opacity=".75"/>
+<g class="tail"><path fill="url(#b)" d="M432 228C490 220 510 180 505 135C470 135 438 112 436 72C478 76 505 93 515 116C525 85 555 66 592 70C590 112 562 134 530 137C537 215 500 270 430 278Z"/></g>
+<path fill="url(#b)" d="M28 226C34 140 130 110 240 122C340 132 400 224 472 214L492 250C440 302 350 345 225 345C105 345 25 298 28 226Z"/>
+<path fill="url(#u)" d="M29 240C110 282 250 278 398 252C340 318 280 343 215 343C110 340 40 300 29 240Z"/>
+<g fill="none" stroke="#8c7fd8" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M52 272Q160 310 345 278M77 297Q165 328 305 303M115 320Q170 338 250 329"/></g>
+<path d="M45 190C75 140 150 126 230 136" fill="none" stroke="#e4f0ff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<g class="fin"><path fill="url(#b)" stroke="#a8c8ff" d="M208 268C225 340 275 385 352 370C300 345 275 312 270 265Z"/></g>
+<path d="M68 222q17-19 34 0" stroke="#12133c" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="115" cy="243" rx="17" ry="9" fill="#ff9db4" opacity=".75"/><path d="M32 248q28 18 58 7" stroke="#12133c" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(150 135) scale(0.75)"><path d="M-22 0V-34H22V0Z" fill="#ffe9cf"/><path d="M-32-30Q-8-42 0-70Q8-42 32-30Z" fill="#8a5bb8"/><path d="M-7 0V-13a7 7 0 0 1 14 0V0Z" fill="#ffc34d"/><circle cy="-27" r="5" fill="#ffd86b"/></g><g transform="translate(205 128) scale(1.25)"><path d="M-22 0V-34H22V0Z" fill="#ffe9cf"/><path d="M-32-30Q-8-42 0-70Q8-42 32-30Z" fill="#d65f82"/><path d="M-7 0V-13a7 7 0 0 1 14 0V0Z" fill="#ffc34d"/><circle cy="-27" r="5" fill="#ffd86b"/></g><g transform="translate(268 140) scale(0.95)"><path d="M-22 0V-34H22V0Z" fill="#ffe9cf"/><path d="M-32-30Q-8-42 0-70Q8-42 32-30Z" fill="#4fa9b8"/><path d="M-7 0V-13a7 7 0 0 1 14 0V0Z" fill="#ffc34d"/><circle cy="-27" r="5" fill="#ffd86b"/></g><g transform="translate(310 161) scale(0.6)"><path d="M-22 0V-34H22V0Z" fill="#ffe9cf"/><path d="M-32-30Q-8-42 0-70Q8-42 32-30Z" fill="#d98a4f"/><path d="M-7 0V-13a7 7 0 0 1 14 0V0Z" fill="#ffc34d"/><circle cy="-27" r="5" fill="#ffd86b"/></g>
+<path d="M168 92Q235 125 325 112" stroke="#f6d58e" fill="none"/><g class="glow" fill="#ffd86b"><circle cx="232" cy="110" r="4"/><circle cx="290" cy="117" r="4"/><circle cx="325" cy="112" r="6"/></g>
+<g class="glow" fill="#fff" stroke="#cfe0ff" stroke-width=".7"><path fill="none" d="M170 180L225 205L285 185L335 230L395 235"/><circle cx="170" cy="180" r="3"/><circle cx="225" cy="205" r="4.5"/><circle cx="285" cy="185" r="3"/><circle cx="335" cy="230" r="4"/><circle cx="395" cy="235" r="3"/></g>
+<g class="cloud" fill="#cdd2ff" opacity=".3"><path d="M10 382q10-35 55-27q25-40 70-10q40-8 45 37ZM370 385q5-32 48-28q20-42 70-18q55-12 75 46Z"/></g>
+</svg>
+</button>
+<p class="hint">Tap the whale to begin.</p>
+</section>
+<section id="wishes">
+<h2>Wake the Whale Stars</h2>
+<p>Catch a drifting jellyfish. Each wish lights one star.</p>
+<svg id="sky" viewBox="0 0 300 110" aria-hidden="true"><polyline points="20,60 80,25 165,30 225,62 280,30 270,75" fill="none" stroke="#f6d58e" stroke-width="1"/></svg>
+<div class="sea" id="sea"></div>
+<button class="go" id="next">Open your letter</button>
+<div id="card" role="dialog" aria-modal="true"><div><h2 id="cname"></h2><p id="wish" aria-live="polite"></p><button class="go" id="keep">Keep this wish</button></div></div>
+</section>
+<section id="post">
+<h2 id="ttl">A Letter for You</h2>
+<button class="env" id="env" aria-label="Open the letter">
+<svg viewBox="0 0 360 270" style="overflow:visible"><defs><linearGradient id="e1" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#a8c8ff"/><stop offset=".45" stop-color="#5b6fd6"/><stop offset="1" stop-color="#2b2670"/></linearGradient><linearGradient id="e2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4fb"/><stop offset="1" stop-color="#b9a8f5"/></linearGradient></defs>
+<g transform="rotate(-5 180 150)"><rect x="50" y="35" width="260" height="150" rx="14" fill="#fffaf0"/><path d="M85 65h190M85 85h150" stroke="#b9a8d8" stroke-width="4" stroke-linecap="round"/>
+<path d="M24 100Q180 215 336 100V232Q336 254 314 254H46Q24 254 24 232Z" fill="url(#e1)" stroke="#a8c8ff" stroke-width="2.5"/>
+<path d="M30 248Q180 105 330 248" fill="url(#e2)" stroke="#a8c8ff" stroke-width="1.5"/>
+<path d="M180 154V254M24 205Q110 190 180 180Q250 190 336 205" fill="none" stroke="#d65f82" stroke-width="7"/>
+<path d="M180 180C130 135 112 205 180 180C248 205 230 135 180 180M180 180l-30 45M180 180l30 45" fill="#ff9db4" stroke="#d65f82" stroke-width="5" stroke-linejoin="round"/><circle cx="180" cy="180" r="17" fill="#f6d58e" stroke="#fff" stroke-width="3"/><path d="M180 169l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff"/></g></svg>
+</button>
+<p class="hint">Untie the ribbon to open.</p>
+<article class="paper">
+<svg class="water" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aq" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2feff"/><stop offset=".55" stop-color="#bfeefa"/><stop offset="1" stop-color="#c3c8ff"/></linearGradient></defs>
+<path fill="url(#aq)" stroke="#fff" stroke-width="3" d="M50 30C120 2 190 52 260 28S370 8 376 70C382 150 356 210 378 300S392 440 372 520C352 590 280 556 205 576S80 592 36 560C-2 520 34 430 20 340S4 200 22 130C32 80 10 46 50 30Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M50 30C120 2 190 52 260 28S370 8 376 70C382 150 356 210 378 300S392 440 372 520C352 590 280 556 205 576S80 592 36 560C-2 520 34 430 20 340S4 200 22 130C32 80 10 46 50 30Z;M46 42C116 46 180 8 256 30S376 30 372 92C360 170 392 230 372 310S362 440 380 512C372 588 290 590 212 566S86 556 40 572C8 530 12 440 28 355S38 215 20 140C6 78 4 30 46 42Z;M50 30C120 2 190 52 260 28S370 8 376 70C382 150 356 210 378 300S392 440 372 520C352 590 280 556 205 576S80 592 36 560C-2 520 34 430 20 340S4 200 22 130C32 80 10 46 50 30Z"/></path>
+<g fill="#fff" fill-opacity=".5" stroke="#fff"><circle cx="340" cy="70" r="12"/><circle cx="318" cy="52" r="5"/><circle cx="55" cy="525" r="9"/></g></svg>
+<p>Dear you, who made it to 2027,</p>
+<p>I watched you from above all year. Some days you ran, and some days you only held on. I counted both.</p>
+<p>Not every plan worked out, and that does not make your year a failure. Some things grow quietly.</p>
+<p>This year, be gentler with yourself. Keep close the people who feel like home, and try the one thing you kept postponing.</p>
+<p>Happy New Year. I will pass by again in twelve months, and I want to hear your story.</p>
+<p>With love,<br>The Whale Postman</p>
+<button class="go" id="again">Relive the night</button>
+</article>
+</section>
+</main>
+<script>
+const W=[["Courage","May you knock on the door you have only been staring at.","#ff9db4"],["Peace","May your nights be soft again, and your sleep deep.","#7ce8dc"],["Fortune","May good things find you, even from places you never expected.","#ffd27a"],["Health","May your body stay strong enough to carry every dream you chase.","#b6f09a"],["Love","May you be loved in a way that never leaves you guessing.","#d3a8ff"],["Wonder","May one day in 2027 be so lovely that you wish to live it twice.","#93c5ff"]];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i),c=$('fw'),x=c.getContext('2d'),s=$('st'),y=s.getContext('2d');
+let P=[],S=[];
+function size(){c.width=s.width=innerWidth;c.height=s.height=innerHeight;S=Array.from({length:130},()=>[Math.random()*s.width,Math.random()*s.height,Math.random()*1.6+.3,Math.random()*6])}
+size();addEventListener('resize',size);
+function boom(a=Math.random()*c.width,b=Math.random()*c.height*.5+40,col){
+col=col||W[Math.random()*6|0][2];const n=calm?24:90;
+for(let i=0;i<n;i++){const t=i/n*6.283,v=i%3?3.5+Math.random():1.8+Math.random();P.push({x:a,y:b,u:Math.cos(t)*v,v:Math.sin(t)*v,l:1,col:i%9?col:'#fff'})}}
+(function loop(T=0){y.clearRect(0,0,s.width,s.height);y.fillStyle='#fff';
+for(const[a,b,r,o]of S){y.globalAlpha=calm?.6:.35+.6*Math.abs(Math.sin(T/900+o));y.beginPath();y.arc(a,b,r,0,7);y.fill()}
+x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l>0);
+for(const p of P){x.globalAlpha=Math.max(p.l,0);x.strokeStyle=p.col;x.lineWidth=2.2;x.beginPath();x.moveTo(p.x-p.u*3,p.y-p.v*3);p.x+=p.u;p.y+=p.v;p.u*=.975;p.v=p.v*.975+.035;p.l-=.012;x.lineTo(p.x,p.y);x.stroke()}
+requestAnimationFrame(loop)})();
+if(!calm)setInterval(()=>document.hidden||boom(),1400);boom();
+const many=()=>{for(let i=0;i<(calm?2:7);i++)setTimeout(boom,i*200)};
+const show=id=>document.querySelectorAll('section').forEach(e=>e.classList.toggle('show',e.id===id));
+$('whale').onclick=()=>{many();setTimeout(show,900,'wishes')};
+const got=new Set();
+$('next').onclick=()=>show('post');
+$('again').onclick=()=>{got.clear();$('ttl').textContent='A Letter for You';$('post').classList.remove('open');$('next').classList.remove('ready');$('sky').classList.remove('full');document.querySelectorAll('.lamp,#sky circle').forEach(j=>j.classList.remove('done','lit'));show('home')};
+addEventListener('click',e=>{if(!e.target.closest('button,#card'))boom(e.clientX,e.clientY)});
+const pos=[[17,0],[50,8],[83,0],[17,52],[50,58],[83,50]],pts=[[20,60],[80,25],[165,30],[225,62],[280,30],[270,75]];
+const stars=pts.map(([a,b])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',a);e.setAttribute('cy',b);e.setAttribute('r',6);$('sky').append(e);return e});
+let cur;
+W.forEach(([n,t,col],i)=>{const b=document.createElement('button');b.className='lamp';b.setAttribute('aria-label','Open the '+n+' jellyfish');b.style.cssText='--c:'+col+';left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;animation-delay:-'+i*.8+'s';
+const wave=(x,y,len,d)=>`M${x} ${y}q${d} ${len/6} 0 ${len/3}t0 ${len/3}t${d/3} ${len/3}`;
+const thin=[24,36,47,73,84,96].map((x,j)=>`<path class="t" style="animation-delay:-${j*.45}s" d="${wave(x,66,62+(j%3)*12,j%2?9:-9)}"/>`).join('');
+const arms=[49,60,71].map((x,j)=>`<path class="t" style="animation-delay:-${j*.7}s" d="${wave(x,62,50+(j%2)*18,j%2?-12:12)}"/>`).join('');
+b.innerHTML=`<svg viewBox="0 0 120 160"><defs><radialGradient id="g${i}" cx=".5" cy=".3" r=".75"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="${col}" stop-opacity=".8"/><stop offset="1" stop-color="${col}" stop-opacity=".25"/></radialGradient></defs>
+<g fill="none" stroke="${col}" stroke-linecap="round"><g stroke-width="1.4" opacity=".8">${thin}</g><g stroke-width="5" opacity=".55">${arms}</g><g stroke="#fff" stroke-width="1" opacity=".7">${arms}</g></g>
+<g class="bell"><path d="M10 64C8-14 112-14 110 64Q102 76 93 66Q85 78 76 68Q68 80 60 69Q52 80 44 68Q35 78 27 66Q18 76 10 64Z" fill="url(#g${i})" stroke="${col}" stroke-width="1.5"/>
+<path d="M60 9C40 20 28 42 27 64M60 9C52 24 45 46 44 66M60 9C68 24 75 46 76 66M60 9C80 20 92 42 93 64" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"><circle cx="52" cy="36" r="6"/><circle cx="68" cy="36" r="6"/><circle cx="52" cy="49" r="6"/><circle cx="68" cy="49" r="6"/></g>
+<path d="M24 40Q30 18 50 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg><span>${n}</span>`;
+b.onclick=()=>{cur=[b,n,i];$('cname').textContent=n;$('wish').textContent=t;$('card').style.setProperty('--c',col);$('card').classList.add('on');boom(innerWidth/2,innerHeight*.25,col);$('keep').focus()};$('sea').append(b)});
+$('keep').onclick=()=>{const[b,n,i]=cur;$('card').classList.remove('on');b.classList.add('done');stars[i].classList.add('lit');got.add(n);if(got.size===6){$('sky').classList.add('full');$('next').classList.add('ready');many()}};
+$('env').onclick=()=>{$('ttl').textContent='Happy New Year 2027';$('post').classList.add('open');many()};
+</script></body></html>
